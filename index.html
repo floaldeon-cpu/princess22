@@ -1,0 +1,36 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Princess</title>
+<meta name="claude:search" content="A short anniversary quiz for Princess. Tap answers to playful questions and finish with a message for four years together.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7e9f0;--card:#fff;--ink:#3d1630;--rose:#b4235f;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#2a0f22;--card:#3d1a33;--ink:#fbe8f1;--rose:#ff8db8;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#2a0f22;--card:#3d1a33;--ink:#fbe8f1;--rose:#ff8db8;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Nunito,system-ui,sans-serif}
+main{max-width:420px;margin:auto;padding:48px 20px;text-align:center}
+h1{font:700 2rem/1.2 Fraunces,Georgia,serif;margin:0 0 16px}
+button{display:block;width:100%;margin:12px 0;padding:14px;font:700 1rem Nunito,system-ui,sans-serif;background:var(--card);color:var(--ink);border:2px solid var(--rose);border-radius:40px;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+.next{background:var(--rose);color:var(--bg)}
+#r{color:var(--rose);font-weight:700;min-height:3em}
+.heart{font-size:4rem}
+</style>
+<main id="m"></main>
+<script>
+const Q=[
+["Who fell in love first?",["Me","You","Both of us"],"Whoever it was, I’m glad it happened."],
+["Who is more matampuhin?",["Me, Princess","You, obviously","No comment"],"Matampuhin or not, I still choose you."],
+["What should we do on our anniversary?",["Eat good food","Go on a date","Cuddle all day"],"Noted. It’s a date."],
+["Who loves who more?",["I love you more","You love me more","It’s a tie"],"Nice try. I love you more."],
+["Will you stay with me for another year?",["Yes","Of course yes"],"Best answer ever."]];
+const m=document.getElementById('m');let i=-1;
+function el(t,x,p=m){const e=document.createElement(t);e.textContent=x;p.append(e);return e}
+function btn(x,f){const b=el('button',x);b.onclick=f;return b}
+function show(){i++;m.textContent='';
+if(i>=Q.length){el('div','💗').className='heart';el('h1','Happy 4th anniversary, Princess');el('p','Four years with you, and you’re still my favorite person. I love you. Here’s to many more.');return}
+const[q,a,r]=Q[i];el('h1',q);const bs=a.map(x=>btn(x,()=>{bs.forEach(b=>b.disabled=true);out.textContent=r;btn(i<Q.length-1?'Next question':'See my message',show).className='next'}));
+const out=el('p','');out.id='r'}
+el('div','💌').className='heart';el('h1','Hi Princess');el('p','I have five questions for you.');btn('Start',show).className='next';
+</script>
